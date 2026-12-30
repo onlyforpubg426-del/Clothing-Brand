@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild rail/scene.js --bundle --minify --format=iife --loader:.bin=binary --outfile=assets/rail/scene.js"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}

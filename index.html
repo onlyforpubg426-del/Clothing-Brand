@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VANTA — Lookbook</title>
+  <meta name="description" content="Six streetwear looks from VANTA. Explore the collection and shop each look, piece by piece.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" as="image" href="assets/looks-a.png">
+  <link rel="preload" as="image" href="assets/items-a.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="rail.css?v=2">
+  <script src="app.js?v=3" defer></script>
+</head>
+<body>
+  <header>
+    <a class="logo" href="#lookbook" aria-label="Vanta home">
+      <img src="assets/mark.svg" width="38" height="26" alt="">
+      <svg viewBox="0 0 115 24" width="108" aria-hidden="true">
+        <path fill="currentColor" fill-rule="evenodd" d="M0 1H7L13 16 19 1H26L16 23H9.7ZM20 23 30 1H37L47 23H40L38.4 19H28.6L27 23ZM30.6 14H36.4L33.5 6.8ZM48 23V1H54L65 13.5V1H71V23H65L54 10.5V23ZM73 1H95V6.5H87V23H81V6.5H73ZM88 23 98 1H105L115 23H108L106.4 19H96.6L95 23ZM98.6 14H104.4L101.5 6.8Z"/>
+      </svg>
+    </a>
+    <nav aria-label="Main">
+      <button aria-current="page" data-action="lookbook">Lookbook</button>
+      <button data-action="rail">The Rail</button>
+      <button data-action="shop">Shop</button>
+      <button data-action="about">About</button>
+    </nav>
+    <div class="tools">
+      <button data-action="search" data-icon="search" aria-label="Search pieces"></button>
+      <button data-action="saved" data-icon="heart" aria-label="Saved looks"></button>
+      <button data-action="bag" data-icon="bag">Bag <span id="count">(0)</span></button>
+      <button class="mobile" data-action="menu" data-icon="menu" aria-label="Menu"></button>
+    </div>
+  </header>
+  <main id="lookbook">
+    <section class="editorial" aria-label="Outfit lookbook" aria-roledescription="carousel">
+      <div class="caption" aria-live="polite" aria-atomic="true"></div>
+      <div class="runway"></div>
+      <div class="controlBar">
+        <button data-action="looks" data-icon="grid">All looks</button>
+        <div class="pager">
+          <button class="circle" data-action="prev" data-icon="left" aria-label="Previous look"></button>
+          <div class="steps"></div>
+          <button class="circle" data-action="next" data-icon="right" aria-label="Next look"></button>
+        </div>
+        <button data-action="play" data-icon="play">Play</button>
+      </div>
+    </section>
+    <section class="shopLook" aria-labelledby="shopTitle">
+      <div class="panelHead">
+        <h2 id="shopTitle">Shop the look</h2>
+        <button data-action="save" data-icon="heart" aria-label="Save this look"></button>
+      </div>
+      <div class="pieces"></div>
+      <div class="sum">
+        <div class="total"><span>Full look <span class="muted">· 3 pieces</span></span><strong id="price"></strong></div>
+        <button data-action="bundle" class="primary" data-icon="bag">Add look to bag</button>
+      </div>
+    </section>
+  </main>
+  <main id="rail" hidden>
+    <div class="rail-heading">
+      <div><div class="eyebrow">COLLECTION 02</div><h1>The Rail</h1></div>
+      <span class="rail-hint"><svg viewBox="0 0 32 20" class="icon" aria-hidden="true"><path d="M1 10h30M7 4l-6 6 6 6m18-12 6 6-6 6"/></svg>Drag to browse</span>
+    </div>
+    <button id="railBack" data-icon="left" hidden>Back to rail</button>
+    <div id="stage" aria-label="Interactive garment rail">
+      <div id="loading" role="status">Preparing the collection…</div>
+    </div>
+    <div class="rail-bar">
+      <div class="rail-caption" aria-live="polite" aria-atomic="true"></div>
+      <div class="pager">
+        <button class="circle" id="railPrev" aria-label="Previous piece" data-icon="left"></button>
+        <span class="position"></span>
+        <button class="circle" id="railNext" aria-label="Next piece" data-icon="right"></button>
+      </div>
+      <button class="primary" id="inspect">View piece <span data-icon="right"></span></button>
+      <div class="spin-tools" hidden>
+        <button id="rotateLeft" class="circle" aria-label="Turn left" data-icon="left"></button>
+        <button id="spin" aria-label="Spin garment">360°</button>
+        <button id="rotateRight" class="circle" aria-label="Turn right" data-icon="right"></button>
+      </div>
+    </div>
+    <section id="pieceDetails" hidden aria-label="Selected piece">
+      <div class="details-text"></div>
+      <div class="sizeHeader">Select size <span id="sizeMessage" role="status"></span></div>
+      <div class="sizeOptions" role="group" aria-label="Select size"></div>
+      <button class="primary" id="railAdd" data-icon="bag">Add to bag</button>
+    </section>
+  </main>
+  <dialog aria-labelledby="drawerTitle">
+    <div class="sheetHead">
+      <button data-action="back" data-icon="left" aria-label="Back"></button>
+      <h2 id="drawerTitle"></h2>
+      <button data-action="close" data-icon="close" aria-label="Close" autofocus></button>
+    </div>
+    <div id="content"></div>
+    <div id="footer"></div>
+  </dialog>
+</body>
+</html>
